@@ -1,0 +1,57 @@
+database:
+  host: localhost
+  port: 3306
+  database: group_reconciliation
+  username: root
+  password: password
+  pool_size: 50
+  max_overflow: 100
+  pool_timeout: 30
+
+reconciliation:
+  difference_rate_threshold: 0.01
+  difference_amount_threshold: 100000
+  confirmation_timeout_hours: 24
+  escalation_role: "集团财务总监"
+
+transfer_pricing:
+  reasonable_range_low: 0.95
+  reasonable_range_high: 1.05
+  benchmark_method: "可比非受控价格法"
+
+audit:
+  consecutive_months_threshold: 3
+  difference_rate_trigger: 0.05
+
+scheduler:
+  daily_crawl_time: "02:00"
+  monthly_report_day: 1
+  monthly_report_time: "08:00"
+  check_overdue_interval_minutes: 30
+
+notification:
+  webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your-key"
+  alert_channels: ["wechat_work", "email"]
+
+system:
+  max_concurrent_connections: 200
+  batch_size: 1000
+  retry_attempts: 3
+  retry_delay_seconds: 5
+
+companies:
+  - code: "HQ001"
+    name: "集团总部"
+    erp_api: "http://erp.hq.example.com/api"
+  - code: "SUB001"
+    name: "北京子公司"
+    erp_api: "http://erp.beijing.example.com/api"
+  - code: "SUB002"
+    name: "上海子公司"
+    erp_api: "http://erp.shanghai.example.com/api"
+  - code: "SUB003"
+    name: "广州子公司"
+    erp_api: "http://erp.guangzhou.example.com/api"
+  - code: "SUB004"
+    name: "深圳子公司"
+    erp_api: "http://erp.shenzhen.example.com/api"
